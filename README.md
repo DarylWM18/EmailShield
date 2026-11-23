@@ -1,6 +1,6 @@
 # EmailShield
 
-EmailShield is an AI-powered email security tool created for our COMP 420 project. It analyzes email content, links, and sender information to identify legitimate, spam, and phishing emails.
+EmailShield is an AI-powered email security tool created for our COMP 420 project. Created by Darryl Watkins Mattocks, Marcus Seay, Bryce Dancy, and Armon Crenshaw; It analyzes email content, links, and sender information to identify legitimate, spam, and phishing emails.
 
 ## Live Demo
 
