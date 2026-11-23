@@ -1,0 +1,10 @@
+{
+  "model": "TF-IDF word n-grams + logistic regression",
+  "candidate": "spam_weight_160",
+  "development_training": "Source-diverse historical email data; original source-separated training subset",
+  "training_note": "Frozen candidate saved by local development training; no retraining during activation",
+  "phishing_spam_tradeoff": "Phishing recall and false positives vary; historical tests do not establish live-email safety",
+  "class_weight": "balanced with 1.6x spam multiplier",
+  "source_model": "models/experiments/spam_balance/spam_weight_160.joblib",
+  "activated_utc": "2026-11-22T22:29:14.626340+00:00"
+}

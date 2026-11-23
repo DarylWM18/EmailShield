@@ -1,0 +1,8 @@
+From: "Microsoft Support" <security@account-helpdesk.xyz>
+Reply-To: rescue@fast-mail.xyz
+Authentication-Results: mail.local; spf=fail; dkim=fail; dmarc=fail
+Subject: URGENT: Your account is locked
+Content-Type: text/html
+
+<p>Your account is locked. Verify your identity within 24 hours or your profile will be disabled. Enter your password to restore access.</p>
+<p><a href="http://198.51.100.42/login">https://login.microsoft.com</a></p>
