@@ -1,0 +1,14 @@
+# Private or large local data should never be pushed to GitHub
+data/
+*.csv
+.env
+.env.*
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+models/backups/
+models/candidates/
+models/experiments/
+# Keep the active classifier: models/content_model.joblib

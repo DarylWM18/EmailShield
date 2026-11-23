@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explainable email threat screening with three specialized agents">
+  <title>EmailShield | AI Email Security Analyzer</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="identity">
+        <div class="logo" aria-hidden="true"><svg width="21" height="25" viewBox="0 0 21 25" fill="none"><path d="M10.5 2L18.5 5V12C18.5 17 15.4 20.7 10.5 23C5.6 20.7 2.5 17 2.5 12V5L10.5 2Z" stroke="currentColor" stroke-width="2"/><path d="M7 12L9.4 14.3L14.5 9.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div><strong>EmailShield</strong><span>AI SECURITY ANALYZER</span></div>
+      </div>
+      <div class="topright"><span class="status-dot"></span><span>LOCAL MODE</span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> EXPLAINABLE EMAIL DEFENSE</p>
+          <h1>Know what's hiding<br>in your <em>inbox.</em></h1>
+          <p class="hero-copy">Three specialized agents inspect an email's message, links, and sender details. Get an understandable security assessment with a clear breakdown of the evidence.</p>
+          <div class="hero-pills"><span><span class="mini-dot"></span> No external APIs</span><span>Three detection agents</span><span>Evidence-based results</span></div>
+        </div>
+        <div class="flow" aria-label="Email analysis workflow">
+          <div class="flow-input"><span>01</span><strong>RAW EMAIL</strong></div>
+          <div class="flow-stem"></div>
+          <div class="flow-agents"><div>CONTENT<span>Text patterns</span></div><div>URL<span>Link safety</span></div><div>HEADER<span>Sender checks</span></div></div>
+          <div class="flow-stem"></div>
+          <div class="flow-output"><span>02</span><strong>RISK + EXPLANATION</strong></div>
+        </div>
+      </section>
+
+      <div class="workbench">
+        <section class="panel compose" aria-labelledby="composeTitle">
+          <div class="panel-top"><div><p class="kicker">01 / EMAIL INPUT</p><h2 id="composeTitle">Inspect a message</h2></div><span class="outline-chip">256 KB MAX</span></div>
+          <p class="instruction">Paste a full message or upload a <code>.eml</code> file. For better results include <strong>From</strong>, <strong>Reply-To</strong>, <strong>Subject</strong>, and any links.</p>
+          <div class="input-header"><label for="email">EMAIL SOURCE</label><span id="charCount">0 characters</span></div>
+          <textarea id="email" spellcheck="false" maxlength="256000" placeholder="From: security@example.com&#10;Subject: Important account notice&#10;&#10;Paste the message here..."></textarea>
+          <div class="input-actions">
+            <label class="upload" for="fileInput"><span aria-hidden="true">⇧</span> Upload .eml / .txt</label>
+            <input id="fileInput" type="file" accept=".eml,.txt,text/plain,message/rfc822" hidden>
+            <span id="fileName" class="file-name">Or drag a file onto the box</span>
+            <button class="text-button" id="clear" type="button">Clear</button>
+          </div>
+          <div class="sample-head">TRY AN EXAMPLE</div>
+          <div class="samples">
+            <button type="button" data-sample="legitimate"><span class="sample-mark good">●</span> Legitimate</button>
+            <button type="button" data-sample="spam"><span class="sample-mark moderate">●</span> Spam</button>
+            <button type="button" data-sample="phishing"><span class="sample-mark danger">●</span> Phishing</button>
+          </div>
+          <div class="compose-bottom"><div class="private"><span aria-hidden="true">◈</span><span>Runs locally. Email content is never saved by the server.</span></div><button class="run" id="analyze" type="button">Analyze email <span aria-hidden="true">→</span></button></div>
+          <p id="error" class="error hidden" role="alert"></p>
+        </section>
+        <section class="panel response" aria-labelledby="resultsTitle" aria-live="polite">
+          <div class="panel-top"><div><p class="kicker">02 / SECURITY ASSESSMENT</p><h2 id="resultsTitle">Analysis report</h2></div><span class="outline-chip">EMAIL EVIDENCE</span></div>
+          <div class="placeholder" id="placeholder"><div class="empty-shield">◇</div><h3>Waiting for an email</h3><p>Choose a sample or paste a message on the left. Your risk assessment and agent findings will appear here.</p></div>
+          <div id="result" class="hidden">
+            <div id="verdictCard" class="verdict-card">
+              <div><div class="verdict-label">ASSESSMENT</div><div id="classification" class="classification">—</div><div id="classificationNote" class="classification-note"></div></div>
+              <div class="risk-number"><strong id="risk">0</strong><span>/ 100<br>HEURISTIC RISK</span></div>
+            </div>
+            <div class="meter-track"><div id="meter" class="meter"></div></div>
+            <div class="stat-strip"><div><span>AGENTS CHECKED</span><strong id="coverage">—</strong></div><div><span>LINKS FOUND</span><strong id="linkCount">—</strong></div><div><span>SCAN TIME</span><strong id="elapsed">—</strong></div></div>
+            <div id="threatWarning" class="threat-warning hidden" role="alert">Phishing warning: Do not open links or share passwords until you verify the sender independently.</div>
+            <div id="reviewWarning" class="review-warning hidden" role="status"></div>
+            <div class="section-line"><h3>KEY FINDINGS</h3><span>Why this result was returned</span></div>
+            <div id="findings" class="findings"></div>
+            <div class="section-line"><h3>AGENT BREAKDOWN</h3><span>Click to view the evidence</span></div>
+            <div id="agents" class="agents"></div>
+            <div class="report-actions"><button id="copy" type="button" class="secondary">Copy summary</button><button id="download" type="button" class="secondary">Export JSON</button></div>
+            <div id="notice" class="notice"></div>
+          </div>
+        </section>
+      </div>
+      <section class="facts" aria-label="Security workflow explanations">
+        <div class="fact"><span class="fact-no">01</span><div><h3>Content intelligence</h3><p>A trained text classifier combines with rules for urgency, credential requests, and promotional language.</p></div></div>
+        <div class="fact"><span class="fact-no">02</span><div><h3>Link analysis</h3><p>Inspects destination structure, disguised links, IP addresses and brand lookalikes. Links are never opened.</p></div></div>
+        <div class="fact"><span class="fact-no">03</span><div><h3>Sender analysis</h3><p>Checks the supplied sender, reply address and reported SPF, DKIM and DMARC fields. No independent DNS lookup.</p></div></div>
+      </section>
+    </main>
+    <footer><span>EMAILSHIELD</span><span>Research-inspired educational prototype — not a guarantee that messages are safe.</span></footer>
+  </div>
+</body>
+</html>
