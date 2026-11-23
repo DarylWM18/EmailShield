@@ -1,29 +1,35 @@
 # EmailShield
 
-EmailShield is an educational email security analyzer that combines a trained text classifier with link and sender checks. It labels email as legitimate, spam, or phishing and provides reasons. Its decisions are not guarantees of safety.
+EmailShield is an AI-powered email security tool created for our COMP 420 project. It analyzes email content, links, and sender information to identify legitimate, spam, and phishing emails.
 
-## Run on Windows
+## Live Demo
 
-Install Python 3.13, then in the project folder run:
+https://emailshield-r2l9.onrender.com
 
-```powershell
-python -m pip install -r requirements.txt
-.\start_windows.bat
-```
+## Features
 
-Open http://127.0.0.1:8765
+- Detects legitimate, spam, and phishing emails
+- Provides a risk score
+- Explains why an email was flagged
+- Checks suspicious links and sender information
+- Supports pasted emails and .eml file uploads
 
-## Deploy on Render
+## Technologies Used
 
-Connect this repository to a **Web Service** using the Python runtime:
+- Python
+- Scikit-learn
+- HTML
+- CSS
+- JavaScript
 
-- **Build command:** `pip install -r requirements.txt`
-- **Start command:** `python app.py --host 0.0.0.0 --port $PORT`
-- **Instance:** Free for a class demo, subject to its limitations
-- **Python version:** specified in `.python-version`
+## How to Run
 
-The trained model is `models/content_model.joblib`. Do not remove it.
+1. Download or clone the repository.
+2. Make sure Python 3 is installed.
+3. Install dependencies using `python -m pip install -r requirements.txt`.
+4. Run `start_windows.bat`.
+5. Open http://127.0.0.1:8765 in your browser.
 
-## Privacy
+## Disclaimer
 
-When deployed publicly, the text you analyze is sent to your hosting service. Don't submit passwords, private messages, real personal details, or sensitive academic information. Never trust a legitimate label as proof of safety. This public demo has no user accounts or request-rate limits and is not production security software.
+EmailShield is an educational prototype and may make incorrect predictions. Do not enter sensitive information into the public demo.
